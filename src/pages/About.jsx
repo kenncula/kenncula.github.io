@@ -58,7 +58,9 @@ const About = () => {
     <> 
       <img 
       src={imgSrcs[imgId]} 
-      alt="personal picture" 
+      alt="personal picture"
+      loading="lazy"
+      decoding="async"
       className={`md:shrink-1 mt-20 mt-8 md:mt-0 md:mr-20 transition duration-500 ease-in-out object-cover h-64 md:h-96 transform ${isTransformed ? 'scale-x-[1] ' : 'scale-x-[-1]'}`}
       onClick={handlePicClick}/>
     </>
@@ -69,7 +71,6 @@ const About = () => {
     setIsTransformed(!isTransformed);
     setTimeout(() => {
       setImgId((imgId+1) % imgSrcs.length);
-      console.log(imgId)
       setIsTransformed(!isTransformed);
     }, 150); 
   }
