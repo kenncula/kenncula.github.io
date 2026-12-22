@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Agent runs
+.verify
+decisions.tsv
+.claude/settings.local.json
