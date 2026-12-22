@@ -11,8 +11,8 @@ if [ -z "$(git status --porcelain -- "${site[@]}")" ] &&
   exit 0
 fi
 
-if [ ! -d node_modules ]; then
-  echo '{"systemMessage": "Stop gate skipped: node_modules is missing, so nothing was checked."}'
+if [ ! -f node_modules/.package-lock.json ]; then
+  echo '{"systemMessage": "Stop gate skipped: dependencies are not fully installed, so nothing was checked. Run npm ci."}'
   exit 0
 fi
 
